@@ -1,0 +1,64 @@
+.row {
+  margin: 0 0 56px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.head h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.all {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 8px 16px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.all:hover {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--ink);
+}
+.all span {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+}
+.all:hover span {
+  transform: translateX(3px);
+}
+.shelf {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 6px 4px 18px;
+  margin: -6px -4px 0;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+.item {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+}
+@media (max-width: 640px) {
+  .item {
+    flex-basis: 165px;
+  }
+  .shelf {
+    gap: 12px;
+  }
+}

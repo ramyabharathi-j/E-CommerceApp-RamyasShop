@@ -1,0 +1,86 @@
+.footer {
+  margin-top: 64px;
+  background: var(--night);
+  color: #b9b6c2;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2.4fr;
+  gap: 48px;
+}
+.brandCol p {
+  margin: 14px 0 24px;
+  font-size: 14px;
+  max-width: 260px;
+}
+.logo {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.logo b {
+  font-weight: 800;
+  background: linear-gradient(120deg, #a99bff, #7a66ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.top {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--pill);
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.top:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.links h4 {
+  color: #fff;
+  margin: 4px 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.links a,
+.links span {
+  display: block;
+  color: #9a97a4;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.links a:hover {
+  color: #fff;
+}
+.bottom {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 24px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: #7d7a87;
+}
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 20px 32px;
+  }
+  .links {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,106 @@
+# Production stack for one server (for example an AWS Lightsail instance).
+#
+#   docker compose -f docker-compose.prod.yml up -d --build      (or simply: bash deploy/deploy.sh)
+#
+# Differences from docker-compose.yml (the local stack):
+# - Caddy is the only container reachable from outside. It serves your domain on ports 80/443 and gets and
+#   renews the HTTPS certificate from Let's Encrypt.
+# - The database and the API publish no ports, so they cannot be reached from the internet.
+# - Passwords and secrets have no defaults: compose stops with an error if one is missing in .env.
+# - Container logs are size-limited, and every container has a memory limit that fits a 2 GB server.
+#
+# Settings come from the .env file next to this file. Create it with deploy/init-env.sh.
+
+name: ramyasshop
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopdb
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shopdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+    logging: *logging
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://shop:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/shopdb
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CORS_ORIGINS: https://${DOMAIN:?Set DOMAIN in .env}
+      # Two proxies sit in front of the API (Caddy, then nginx): needed for correct client IPs in
+      # logs and for the sign-in rate limit.
+      TRUST_PROXY: 2
+      SEED_DATA: ${SEED_DATA:-true}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?Set SEED_ADMIN_PASSWORD in .env}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-demo123}
+      SEED_REVIEWER_PASSWORD: ${SEED_REVIEWER_PASSWORD:?Set SEED_REVIEWER_PASSWORD in .env}
+      # AI shopping assistant: off unless a key is set.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_MODEL: ${AI_MODEL:-claude-haiku-5-5}
+      AI_CHAT_LIMIT_PER_10_MIN: ${AI_CHAT_LIMIT_PER_10_MIN:-30}
+      # Node grows its heap up to this size; leaves room below the container limit.
+      NODE_OPTIONS: --max-old-space-size=384
+    mem_limit: 512m
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health | grep -q UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    logging: *logging
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    mem_limit: 64m
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp" # HTTP/3
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates: keep this volume, or Let's Encrypt rate limits may hit you
+      - caddy_config:/config
+    mem_limit: 128m
+    depends_on:
+      - frontend
+    logging: *logging
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

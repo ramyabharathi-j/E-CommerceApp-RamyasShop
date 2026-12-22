@@ -1,0 +1,135 @@
+.bar {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 24px 4px;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bar b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bar :global(.price-red) {
+  color: var(--accent);
+}
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sort select {
+  width: auto;
+  padding: 9px 36px 9px 16px;
+  border-radius: var(--pill);
+  font-size: 14px;
+  font-weight: 600;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  padding: 16px 24px 24px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.aside {
+  font-size: 14px;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 8px 18px 20px;
+}
+.aside h4 {
+  margin: 20px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--ink-2);
+  padding: 7px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.opt:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.opt.sel {
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.priceForm {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.priceForm input {
+  width: 0 !important;
+  flex: 1;
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  border-radius: var(--radius-xs) !important;
+}
+.clear {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.clearAll {
+  margin-top: 24px;
+  width: 100%;
+}
+.results h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+.stale {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px 16px;
+  }
+  .bar {
+    padding: 20px 16px 0;
+  }
+}

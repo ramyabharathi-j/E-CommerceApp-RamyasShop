@@ -1,0 +1,39 @@
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 40px 0 16px;
+  flex-wrap: wrap;
+}
+.pager button {
+  min-width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 14px;
+  border-radius: var(--pill);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.pager button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.pager button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.pager button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.gap {
+  padding: 0 4px;
+  color: var(--faint);
+}

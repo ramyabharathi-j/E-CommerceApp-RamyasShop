@@ -1,0 +1,232 @@
+/**
+ * Messages shown to API clients, in English and German. Every key must exist in both languages
+ * (the type below enforces it). `{0}`, `{1}` … are replaced by the arguments.
+ *
+ * Key prefixes group the messages: error.* (general), field.* (form field names), validation.*
+ * (what is wrong with a value), auth.*, cart.*, product.*, review.*, order.*, ai.* (assistant).
+ */
+const en = {
+  'error.generic': 'Something went wrong. Please try again.',
+  'error.invalid': 'Invalid request',
+  'error.malformed': 'Malformed request',
+  'error.conflict': 'The request conflicts with existing data',
+  'error.forbidden': "You don't have permission to do that",
+  'error.notFound': 'Not found',
+  'error.signIn': 'Please sign in to continue',
+  'error.tooManyRequests': 'Too many attempts. Please wait a few minutes and try again.',
+
+  'field.name': 'Name',
+  'field.email': 'Email',
+  'field.password': 'Password',
+  'field.currentPassword': 'Current password',
+  'field.newPassword': 'New password',
+  'field.fullName': 'Full name',
+  'field.phone': 'Phone',
+  'field.line1': 'Address line 1',
+  'field.line2': 'Address line 2',
+  'field.city': 'City',
+  'field.state': 'State',
+  'field.postalCode': 'Postal code',
+  'field.country': 'Country',
+  'field.rating': 'Rating',
+  'field.comment': 'Review',
+  'field.title': 'Headline',
+  'field.price': 'Price',
+  'field.listPrice': 'List price',
+  'field.stock': 'Stock',
+  'field.brand': 'Brand',
+  'field.imageUrl': 'Image URL',
+  'field.images': 'Image URLs',
+  'field.features': 'Features',
+  'field.featuresDe': 'German features',
+  'field.nameDe': 'German name',
+  'field.description': 'Description',
+  'field.descriptionDe': 'German description',
+  'field.categoryId': 'Category',
+  'field.quantity': 'Quantity',
+  'field.productId': 'Product',
+  'field.addressId': 'Address',
+  'field.paymentMethod': 'Payment method',
+  'field.status': 'Status',
+
+  'validation.required': 'must not be blank',
+  'validation.minLength': 'must be at least {0} characters long',
+  'validation.maxLength': 'must be at most {0} characters long',
+  'validation.min': 'must be at least {0}',
+  'validation.max': 'must be at most {0}',
+  'validation.email': 'must be a valid email address',
+  'validation.phone': 'must be a valid phone number',
+  'validation.integer': 'must be a whole number',
+  'validation.invalid': 'is invalid',
+
+  'address.notFound': 'Address not found',
+  'auth.emailTaken': 'An account with this email already exists',
+  'auth.badCredentials': 'Incorrect email or password',
+  'auth.wrongPassword': 'Your current password is incorrect',
+  'auth.sessionExpired': 'Your session has expired. Please sign in again.',
+  'cart.itemMissing': 'Item is not in your cart',
+  'product.notFound': 'Product not found',
+  'product.outOfStock': '{0} is currently out of stock',
+  'product.onlyLeft': 'Only {0} left in stock',
+  'product.maxQuantity': 'You can buy at most {0} of this item',
+  'category.unknown': 'Unknown category',
+  'review.notFound': 'Review not found',
+  'review.notYours': 'You can only delete your own reviews',
+  'order.badAddress': 'Please choose a valid delivery address',
+  'order.cartEmpty': 'Your cart is empty',
+  'order.itemGone': 'An item in your cart is no longer available',
+  'order.itemOutOfStock': '{0} is out of stock. Please remove it from your cart.',
+  'order.itemLimited': 'Only {0} of {1} left in stock',
+  'order.notFound': 'Order not found',
+  'order.alreadyShipped': 'This order has already shipped and can no longer be cancelled',
+  'order.final.CANCELLED': "A cancelled order can't be changed",
+  'order.final.DELIVERED': "A delivered order can't be changed",
+  'order.onlyForward': 'Order status can only move forward',
+  'ai.disabled': 'The shopping assistant is not available right now.',
+  'ai.failed': 'Sorry, the assistant could not answer just now. Please try again.',
+  'ai.declined': "Sorry, I can't help with that. Is there something in our shop I can help you find?",
+  'ai.offTopic':
+    'I can help you find products, answer questions about them, and help with your cart, your orders and our shop policies. What can I do for you?',
+  'ai.clarify': "Could you tell me a little more about what you're looking for?",
+  'ai.tooManyMessages': 'You have sent a lot of messages. Please wait a few minutes and try again.',
+  'ai.status.thinking': 'Thinking…',
+  'ai.status.searching': 'Searching products…',
+  'ai.status.readingProducts': 'Reading product details…',
+  'ai.status.browsingCatalog': 'Looking through the catalog…',
+  'ai.status.readingReviews': 'Reading customer reviews…',
+  'ai.status.checkingCart': 'Checking your cart…',
+  'ai.status.readingProduct': 'Reading the product page…',
+  'ai.status.checkingOrders': 'Checking your orders…',
+  'ai.status.readingPolicies': 'Looking up our shop policies…',
+  'ai.status.preparingChange': 'Preparing a confirmation…',
+  'ai.status.contactingSupport': 'Passing your request to our support team…',
+  'ai.signInRequired': 'Please sign in first, then I can help with your cart and your orders.',
+  'ai.action.expired': 'This suggestion has expired. Please ask the assistant again.',
+  'ai.action.decided': 'This suggestion has already been answered.',
+} as const;
+
+export type MessageKey = keyof typeof en;
+
+/** The German catalogue. `Record<MessageKey, string>` makes the compiler require every key. */
+const de: Record<MessageKey, string> = {
+  'error.generic': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
+  'error.invalid': 'Ungültige Anfrage',
+  'error.malformed': 'Fehlerhafte Anfrage',
+  'error.conflict': 'Die Anfrage steht im Widerspruch zu vorhandenen Daten',
+  'error.forbidden': 'Dafür fehlt Ihnen die Berechtigung',
+  'error.notFound': 'Nicht gefunden',
+  'error.signIn': 'Bitte melden Sie sich an, um fortzufahren',
+  'error.tooManyRequests': 'Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es dann erneut.',
+
+  'field.name': 'Name',
+  'field.email': 'E-Mail',
+  'field.password': 'Passwort',
+  'field.currentPassword': 'Aktuelles Passwort',
+  'field.newPassword': 'Neues Passwort',
+  'field.fullName': 'Vollständiger Name',
+  'field.phone': 'Telefon',
+  'field.line1': 'Adresszeile 1',
+  'field.line2': 'Adresszeile 2',
+  'field.city': 'Ort',
+  'field.state': 'Bundesland',
+  'field.postalCode': 'Postleitzahl',
+  'field.country': 'Land',
+  'field.rating': 'Bewertung',
+  'field.comment': 'Rezension',
+  'field.title': 'Überschrift',
+  'field.price': 'Preis',
+  'field.listPrice': 'UVP',
+  'field.stock': 'Bestand',
+  'field.brand': 'Marke',
+  'field.imageUrl': 'Bild-URL',
+  'field.images': 'Bild-URLs',
+  'field.features': 'Merkmale',
+  'field.featuresDe': 'Deutsche Merkmale',
+  'field.nameDe': 'Deutscher Name',
+  'field.description': 'Beschreibung',
+  'field.descriptionDe': 'Deutsche Beschreibung',
+  'field.categoryId': 'Kategorie',
+  'field.quantity': 'Menge',
+  'field.productId': 'Produkt',
+  'field.addressId': 'Adresse',
+  'field.paymentMethod': 'Zahlungsart',
+  'field.status': 'Status',
+
+  'validation.required': 'darf nicht leer sein',
+  'validation.minLength': 'muss mindestens {0} Zeichen lang sein',
+  'validation.maxLength': 'darf höchstens {0} Zeichen lang sein',
+  'validation.min': 'muss mindestens {0} sein',
+  'validation.max': 'darf höchstens {0} sein',
+  'validation.email': 'muss eine gültige E-Mail-Adresse sein',
+  'validation.phone': 'muss eine gültige Telefonnummer sein',
+  'validation.integer': 'muss eine ganze Zahl sein',
+  'validation.invalid': 'ist ungültig',
+
+  'address.notFound': 'Adresse nicht gefunden',
+  'auth.emailTaken': 'Mit dieser E-Mail-Adresse gibt es bereits ein Konto',
+  'auth.badCredentials': 'E-Mail-Adresse oder Passwort ist falsch',
+  'auth.wrongPassword': 'Ihr aktuelles Passwort ist falsch',
+  'auth.sessionExpired': 'Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.',
+  'cart.itemMissing': 'Der Artikel befindet sich nicht in Ihrem Warenkorb',
+  'product.notFound': 'Produkt nicht gefunden',
+  'product.outOfStock': '{0} ist derzeit nicht auf Lager',
+  'product.onlyLeft': 'Nur noch {0} auf Lager',
+  'product.maxQuantity': 'Sie können höchstens {0} Stück dieses Artikels kaufen',
+  'category.unknown': 'Unbekannte Kategorie',
+  'review.notFound': 'Rezension nicht gefunden',
+  'review.notYours': 'Sie können nur Ihre eigenen Rezensionen löschen',
+  'order.badAddress': 'Bitte wählen Sie eine gültige Lieferadresse',
+  'order.cartEmpty': 'Ihr Warenkorb ist leer',
+  'order.itemGone': 'Ein Artikel in Ihrem Warenkorb ist nicht mehr verfügbar',
+  'order.itemOutOfStock': '{0} ist nicht auf Lager. Bitte entfernen Sie den Artikel aus Ihrem Warenkorb.',
+  'order.itemLimited': 'Von {1} sind nur noch {0} auf Lager',
+  'order.notFound': 'Bestellung nicht gefunden',
+  'order.alreadyShipped': 'Diese Bestellung wurde bereits versandt und kann nicht mehr storniert werden',
+  'order.final.CANCELLED': 'Eine stornierte Bestellung kann nicht mehr geändert werden',
+  'order.final.DELIVERED': 'Eine zugestellte Bestellung kann nicht mehr geändert werden',
+  'order.onlyForward': 'Der Bestellstatus kann nur vorwärts geändert werden',
+  'ai.disabled': 'Der Einkaufsassistent ist gerade nicht verfügbar.',
+  'ai.failed': 'Der Assistent konnte gerade nicht antworten. Bitte versuchen Sie es erneut.',
+  'ai.declined': 'Dabei kann ich leider nicht helfen. Kann ich Ihnen etwas aus unserem Shop zeigen?',
+  'ai.offTopic':
+    'Ich helfe Ihnen gern, Produkte zu finden, beantworte Fragen dazu und helfe bei Warenkorb, Bestellungen und unseren Shop-Richtlinien. Was kann ich für Sie tun?',
+  'ai.clarify': 'Können Sie mir etwas mehr darüber erzählen, wonach Sie suchen?',
+  'ai.tooManyMessages':
+    'Sie haben viele Nachrichten gesendet. Bitte warten Sie einige Minuten und versuchen Sie es dann erneut.',
+  'ai.status.thinking': 'Denke nach…',
+  'ai.status.searching': 'Suche Produkte…',
+  'ai.status.readingProducts': 'Lese Produktdetails…',
+  'ai.status.browsingCatalog': 'Sehe mir das Sortiment an…',
+  'ai.status.readingReviews': 'Lese Kundenbewertungen…',
+  'ai.status.checkingCart': 'Prüfe Ihren Warenkorb…',
+  'ai.status.readingProduct': 'Lese die Produktseite…',
+  'ai.status.checkingOrders': 'Prüfe Ihre Bestellungen…',
+  'ai.status.readingPolicies': 'Sehe in unseren Shop-Richtlinien nach…',
+  'ai.status.preparingChange': 'Bereite eine Bestätigung vor…',
+  'ai.status.contactingSupport': 'Leite Ihre Anfrage an unser Support-Team weiter…',
+  'ai.signInRequired': 'Bitte melden Sie sich zuerst an, dann helfe ich Ihnen bei Warenkorb und Bestellungen.',
+  'ai.action.expired': 'Dieser Vorschlag ist abgelaufen. Bitte fragen Sie den Assistenten erneut.',
+  'ai.action.decided': 'Auf diesen Vorschlag wurde bereits geantwortet.',
+};
+
+export type Lang = 'en' | 'de';
+
+const catalogs: Record<Lang, Record<MessageKey, string>> = { en, de };
+
+/** True when a string is a known message key. Used to tell a key from a plain text message. */
+export function isMessageKey(key: string): key is MessageKey {
+  return key in en;
+}
+
+/** The message in the given language with `{0}`, `{1}` … filled in. */
+export function message(lang: Lang, key: MessageKey, args: readonly unknown[] = []): string {
+  return catalogs[lang][key].replace(/\{(\d+)\}/g, (match, i: string) =>
+    Number(i) < args.length ? String(args[Number(i)]) : match,
+  );
+}
+
+/** "Phone" / "Telefon" for a request field; unknown fields are shown by their name. */
+export function fieldLabel(lang: Lang, field: string): string {
+  const key = `field.${field}`;
+  return isMessageKey(key) ? message(lang, key) : field;
+}

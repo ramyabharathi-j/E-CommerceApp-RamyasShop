@@ -1,0 +1,64 @@
+# Local stack: database, Node.js API and React frontend.
+#
+#   docker compose up -d --build      then open http://localhost:4400
+#
+# Ports can be changed in .env (see .env.example). The defaults are chosen so this stack runs next to
+# the Angular/Spring Boot ShopNest stack (4300/8081/5433) and ai-workspace (4200/8080/5432).
+name: ramyasshop
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopdb
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-shop}
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the empty shopdb_test database that the API tests use (first start only).
+      - ./backend/docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shopdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    init: true # forwards stop signals to Node and reaps zombie processes
+    environment:
+      DATABASE_URL: postgres://shop:${DB_PASSWORD:-shop}@db:5432/shopdb
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-not-for-production-0123456789}
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-4400}
+      TRUST_PROXY: 1
+      SEED_DATA: "true"
+      # AI shopping assistant: on when a key is set in .env (see .env.example).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8082}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health | grep -q UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-4400}:8080"
+
+volumes:
+  pgdata:

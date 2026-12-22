@@ -1,0 +1,87 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 16px 72px;
+  min-height: calc(100vh - 130px);
+  background:
+    radial-gradient(50% 40% at 20% 10%, rgba(122, 102, 255, 0.14), transparent 70%),
+    radial-gradient(40% 40% at 85% 30%, rgba(255, 95, 143, 0.1), transparent 70%);
+}
+/* The site header already shows the logo. */
+.logo {
+  display: none;
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 36px 36px 32px;
+  box-shadow: var(--shadow-lg);
+}
+.card h1 {
+  font-size: 32px;
+  margin: 0 0 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.form :global(.btn-block) {
+  padding: 13px 20px;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 18px 0 0;
+  line-height: 1.6;
+}
+.sep {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 28px 0 14px;
+  position: relative;
+}
+.sep::before,
+.sep::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 28%;
+  border-top: 1px solid var(--line-strong);
+}
+.sep::before {
+  left: 0;
+}
+.sep::after {
+  right: 0;
+}
+.wide {
+  width: 100%;
+  max-width: 420px;
+  padding: 13px 20px;
+  font-size: 15px;
+}
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 22px;
+  }
+}

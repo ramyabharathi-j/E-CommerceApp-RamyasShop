@@ -1,0 +1,132 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.tile {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.2s;
+}
+.tile:hover {
+  color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: transparent;
+}
+.tile.sel {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tile span {
+  font-size: 26px;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+}
+.tile h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.tile p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.section h2 {
+  margin-top: 0;
+  letter-spacing: -0.03em;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.form button {
+  align-self: flex-start;
+}
+.addresses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.addCard {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+}
+.addCard:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.addCard span {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+}
+.addrCard {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  overflow: hidden;
+}
+.default {
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.addrBody {
+  padding: 18px 20px;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: normal;
+  color: var(--ink-2);
+}
+.addrActions {
+  padding: 12px 20px 18px;
+  color: var(--line-strong);
+  border-top: 1px solid var(--line);
+}

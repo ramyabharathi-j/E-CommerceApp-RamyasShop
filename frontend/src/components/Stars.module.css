@@ -1,0 +1,25 @@
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+.stars::before {
+  content: '★★★★★';
+  color: var(--surface-3);
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--star);
+}
+.fill::before {
+  content: '★★★★★';
+}
+.lg {
+  font-size: 22px;
+}

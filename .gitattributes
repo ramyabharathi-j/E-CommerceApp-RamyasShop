@@ -1,0 +1,4 @@
+# Keep Unix line endings for files that run on Linux, also when checked out on Windows.
+* text=auto
+*.sh            text eol=lf
+deploy/Caddyfile text eol=lf
